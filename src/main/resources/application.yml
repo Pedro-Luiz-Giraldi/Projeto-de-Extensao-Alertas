@@ -1,11 +1,3 @@
-debug: true
-
-logging:
-  level:
-    org.springframework.amqp.rabbit.core.RabbitAdmin: DEBUG
-    org.springframework.amqp: DEBUG
-    org.springframework.rabbit: DEBUG
-
 server:
   port: ${ALERTA_PORT:8082}
 
