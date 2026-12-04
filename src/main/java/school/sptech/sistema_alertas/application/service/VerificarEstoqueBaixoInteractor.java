@@ -4,6 +4,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 import school.sptech.sistema_alertas.application.dto.AlertaMessage;
+import school.sptech.sistema_alertas.application.dto.TipoReferencia;
 import school.sptech.sistema_alertas.application.port.in.VerificarEstoqueBaixoUseCase;
 import school.sptech.sistema_alertas.application.port.out.AlertaNotificationPort;
 import school.sptech.sistema_alertas.application.port.out.MaterialGatewayPort;
@@ -28,6 +29,7 @@ public class VerificarEstoqueBaixoInteractor implements VerificarEstoqueBaixoUse
             if (material.isEstoqueBaixo()) {
                 alertaNotification.notificar(new AlertaMessage(
                         "ESTOQUE_BAIXO",
+                        TipoReferencia.MATERIAL,
                         material.getId(),
                         material.getNomeMaterial(),
                         "%s: %d unidades (limite mínimo: %d)".formatted(

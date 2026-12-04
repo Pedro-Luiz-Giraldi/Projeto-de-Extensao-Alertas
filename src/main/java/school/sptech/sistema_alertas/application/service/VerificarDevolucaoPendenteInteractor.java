@@ -5,6 +5,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 import school.sptech.sistema_alertas.application.dto.AlertaMessage;
+import school.sptech.sistema_alertas.application.dto.TipoReferencia;
 import school.sptech.sistema_alertas.application.port.in.VerificarDevolucaoPendenteUseCase;
 import school.sptech.sistema_alertas.application.port.out.AlertaNotificationPort;
 import school.sptech.sistema_alertas.application.port.out.SolicitacaoGatewayPort;
@@ -31,11 +32,11 @@ public class VerificarDevolucaoPendenteInteractor implements VerificarDevolucaoP
             if (devolucao.isPendente(hoje, limitePendencia)) {
                 alertaNotification.notificar(new AlertaMessage(
                         "DEVOLUCAO_PENDENTE",
+                        TipoReferencia.ALERTA_DEVOLUCAO,
                         devolucao.getId(),
                         "PENDENTE_DEVOLUCAO",
                         "Devolução Pendente",
                         LocalDateTime.now()));
-                System.out.println("Mensagem Enviada!!");
             }
         });
     }

@@ -6,6 +6,7 @@ import java.time.temporal.ChronoUnit;
 import java.util.List;
 
 import school.sptech.sistema_alertas.application.dto.AlertaMessage;
+import school.sptech.sistema_alertas.application.dto.TipoReferencia;
 import school.sptech.sistema_alertas.application.port.in.VerificarVencimentoMaterialUseCase;
 import school.sptech.sistema_alertas.application.port.out.AlertaNotificationPort;
 import school.sptech.sistema_alertas.application.port.out.MaterialGatewayPort;
@@ -32,6 +33,7 @@ public class VerificarVencimentoMaterialInteractor implements VerificarVenciment
             if (material.isVencido(hoje)) {
                 alertaNotification.notificar(new AlertaMessage(
                         "MATERIAL_VENCIDO",
+                        TipoReferencia.MATERIAL,
                         material.getId(),
                         material.getNomeMaterial(),
                         "%s: vencido em %s".formatted(
@@ -46,6 +48,7 @@ public class VerificarVencimentoMaterialInteractor implements VerificarVenciment
                     long diasRestantes = ChronoUnit.DAYS.between(hoje, material.getDataVencimento());
                     alertaNotification.notificar(new AlertaMessage(
                             "VENCIMENTO_PROXIMO",
+                            TipoReferencia.MATERIAL,
                             material.getId(),
                             material.getNomeMaterial(),
                             "%s: vence em %d dias (%s)".formatted(

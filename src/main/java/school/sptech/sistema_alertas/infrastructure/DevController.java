@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import school.sptech.sistema_alertas.application.dto.AlertaMessage;
 import school.sptech.sistema_alertas.application.dto.EmailMessage;
+import school.sptech.sistema_alertas.application.dto.TipoReferencia;
 import school.sptech.sistema_alertas.application.port.in.VerificarEstoqueBaixoUseCase;
 import school.sptech.sistema_alertas.application.port.in.VerificarPrazoSolicitacoesUseCase;
 import school.sptech.sistema_alertas.application.port.in.VerificarVencimentoMaterialUseCase;
@@ -59,7 +60,8 @@ public class DevController {
     public void enviarAlertaTeste() {
         alertaNotificationPort.notificar(new AlertaMessage(
                 "ESTOQUE_BAIXO",
-                999,
+                TipoReferencia.MATERIAL,
+                1,
                 "Material de Teste",
                 "Material de Teste: 2 unidades (limite mínimo: 10)",
                 LocalDateTime.now()));

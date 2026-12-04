@@ -7,6 +7,7 @@ public class AlertaMapper {
     public static AlertaMessage toAlerta(Integer solicitacaoId) {
         return new AlertaMessage(
                 "SOLICITAÇÃO",
+                TipoReferencia.SOLICITACAO,
                 solicitacaoId, "PRAZO_EXPIRADO",
                 "Solicitação Expirada", LocalDateTime.now()
         );
